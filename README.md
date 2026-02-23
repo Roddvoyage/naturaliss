@@ -9,7 +9,7 @@ Focus: clean UI, component-driven architecture, cart flow, a polished checkout d
 
 ## Preview
 
-- **Local:** http://localhost:3000
+- https://naturaliss-project.vercel.app/
 
 ---
 
