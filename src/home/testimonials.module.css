@@ -1,0 +1,132 @@
+.blogSectionTitle{
+    font-family: var(--font-jost);
+    font-weight: 600;
+    font-size: 32px;
+    margin-bottom: 40px;
+}
+
+.testimonial {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 24px 12px;
+  /* remove background stuff from here */
+  background: none;
+  gap:24px;
+}
+
+/* background image layer */
+.testimonial::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/icons/comma.png"); /* or use a CSS variable */
+  background-size: 40%;
+  background-position: right top;
+  background-repeat: no-repeat;
+  opacity: 0.05; /* ✅ THIS is your "background image opacity" */
+  pointer-events: none;
+}
+
+/* make sure text stays above */
+.testimonial > * {
+  position: relative;
+  z-index: 1;
+}
+
+.testimonialText{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: auto;
+    font-family: var(--font-quicksand)
+}
+
+.testimonials {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: var(--space-4);
+  width: auto;
+}
+
+.photo{
+    height: 50px;
+    width: 50px;
+    border-radius: 200px;
+      background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.photoNameCity{
+    display: flex;
+    flex-direction: row;
+    gap:10px;
+    height: 40%;
+}
+
+.photoNameCity h1{
+font-family: var(--font-quicksand);
+font-weight: 900;
+}
+
+.photoNameCity p{
+font-family: var(--font-quicksand);
+font-weight: 300;
+}
+
+  .sectionWidth{
+    padding-left: 80px;
+    padding-right: 80px;
+  }
+
+
+@media (max-width: 900px) {
+
+    .sectionWidth{
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+}
+
+
+@media (max-width: 800px) {
+
+  .testimonials{
+flex-direction: column;
+  }
+
+   .testimonial{
+height: auto;
+padding-left:0px;
+padding-right:0px;
+  }
+
+  .testimonial::before {
+  background-size: 20%;
+}
+}
+
+
+
+@media (max-width: 700px) {
+  
+          .sectionWidth{
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+@media (max-width: 340px) {
+.blogSectionTitle {
+    line-height: 32px;
+}
+}
+
+

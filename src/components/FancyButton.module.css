@@ -1,0 +1,45 @@
+.fancyButton {
+  display: inline-block;
+  border-radius: 200px;
+  background-color: var(--color-secondary);
+  font-family: var(--font-quicksand);
+  border: none;
+  color: var(--color-primary);
+  text-align: center;
+  font-size: 16px;
+  font-weight: 400;
+  padding: 16px;
+  padding-right: 0px;
+  transition: all 0.5s;
+  cursor: pointer;
+  margin-top: 24px;
+}
+
+.inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  transition: 0.5s;
+}
+
+.icon {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: 0.5s;
+}
+
+.fancyButton:hover .inner {
+  padding-right: 15px;
+}
+
+.fancyButton:hover .icon {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 650px){
+  .fancyButton {
+  width: auto;
+}
+}

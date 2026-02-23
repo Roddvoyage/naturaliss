@@ -1,0 +1,14 @@
+.subscribe{
+    display: flex;
+    flex-direction: row;
+    gap:0;
+}
+
+.subscribe input{
+background-color: rgba(0,0,0,0.1);
+width: 200px;
+border-top-left-radius: 200px;
+border-bottom-left-radius: 200px;
+height: 32px;
+border: 1px solid rgba(0,0,0,0.1);
+}

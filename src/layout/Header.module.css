@@ -1,0 +1,214 @@
+.headerUpperHalf{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo{
+    height: 50px;
+}
+
+.search{
+    display: flex;
+    flex-direction: row;
+}
+
+.search input{
+background-color: rgba(0,0,0,0.1);
+width: 250px;
+border-top-left-radius: 200px;
+border-bottom-left-radius: 200px;
+}
+
+.headerLowerHalf{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    color: var(--color-primary);
+    font-family: var(--font-quicksand);
+}
+
+.shoppingCart{
+    height:20px;
+}
+
+.shoppingCartLogin{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    cursor: pointer;
+}
+
+.sectionWidth{
+    padding-left: 80px;
+    padding-right: 80px;
+}
+
+/* ✅ Desktop nav hover */
+.navLink {
+  display: inline-block; /* required so transform works nicely */
+  transition: transform 200ms ease;
+  will-change: transform;
+}
+
+.navLink:hover {
+  transform: translateY(-5px);
+}
+
+@media (max-width: 900px) {
+  .sectionWidth{
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+}
+
+@media (max-width: 700px) {
+  .sectionWidth{
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+.logoLink {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Hide/show helpers */
+.desktopOnly {
+  display: block;
+}
+
+/* Burger button hidden on desktop by default */
+.burgerButton {
+  display: none;
+  background: transparent;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.burgerIcon {
+  width: 28px;
+  height: 28px;
+  color: var(--color-primary);
+}
+
+/* ✅ Mobile menu overlay (animated) */
+.mobileMenuOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 9999;
+  display: flex;
+  justify-content: flex-end;
+
+  opacity: 0;
+  transition: opacity 200ms ease-in-out;
+}
+
+/* ✅ Slide-over panel (animated) */
+.mobileMenuPanel {
+  width: min(360px, 85vw);
+  height: 100%;
+  background: white;
+  padding: 20px;
+  box-shadow: -10px 0px 30px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 500ms ease-in-out;
+}
+
+/* ✅ Open state shared class */
+.menuOpen {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.mobileMenuHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mobileMenuTitle {
+  font-family: var(--font-quicksand);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--color-primary);
+}
+
+.closeButton {
+  background: transparent;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.closeIcon {
+  width: 28px;
+  height: 28px;
+  color: var(--color-primary);
+}
+
+.mobileMenuNav {
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.mobileMenuLink {
+  font-family: var(--font-quicksand);
+  font-size: 18px;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.mobileMenuLink:hover {
+  opacity: 0.8;
+}
+
+.mobileMenuCta {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+/* RESPONSIVE RULES */
+@media (max-width: 900px) {
+  /* Hide desktop nav row */
+  .headerLowerHalf {
+    display: none;
+  }
+
+  /* Hide search bar for now */
+  .search {
+    display: none;
+  }
+
+  /* Hide desktop login, show burger */
+  .desktopOnly {
+    display: none;
+  }
+
+  .burgerButton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 860px) {
+  .header{
+    position: fixed;
+    background-color: white;
+    width: 100vw;
+    z-index: 10;
+  }
+}

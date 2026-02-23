@@ -1,0 +1,436 @@
+.heroSection{
+    background: linear-gradient(180deg, #0F6D40 0%, #074628 100%);
+    margin-left:40px;
+    margin-right:40px;
+    border-radius: 20px;
+    height: calc(100vh - 160px);
+    display: flex;
+    padding:0;
+}
+
+.heroSectionLeft{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 50%;
+    min-width: 400px;
+    padding-left:40px;
+}
+
+.heroSectionLeft div{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.heroSectionLeft div img{
+    height: 20px;
+}
+
+.heroSection h1{
+    font-family: var(--font-jost);
+    font-size: 64px;
+    line-height: 60px;
+    font-weight: 600;
+    color:white;
+    margin-bottom: 10px;
+}
+
+.heroSection p{
+    font-family: var(--font-quicksand);
+    font-size: 20px;
+    font-weight: 300;
+    color:white;
+}
+
+.heroSectionRight{
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    width: 50%;
+    padding-right: 30px;
+
+    /* ✅ needed so pills can be positioned on top of the model */
+    position: relative;
+}
+
+.heroSectionRight img{
+    width:auto;
+    height: 100%;
+}
+
+/* -----------------------------------------
+   Floating pills
+----------------------------------------- */
+
+.floatingPill{
+    position: absolute;
+    z-index: 5;
+    background: rgba(255,255,255,0.98);
+    border-radius: 9999px;
+    padding: 18px 26px;
+    box-shadow: 0px 18px 40px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    white-space: nowrap;
+
+    /* smooth floating */
+    animation: floatY 5.5s ease-in-out infinite;
+    will-change: transform;
+}
+
+.pillTop{
+    top: 40%;
+    right: 10%;
+    animation-duration: 6.2s;
+      box-shadow: 0px 10px 40px 5px rgba(0, 0, 0, 0.4);
+      width: 190px;
+}
+
+.pillBottom{
+    bottom: 18%;
+    left: 40%;
+    animation-duration: 5.2s;
+    animation-delay: 0.6s;
+          box-shadow: 0px 10px 40px 5px rgba(0, 0, 0, 0.4);
+}
+
+.ratingRow{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.ratingNumber{
+    font-family: var(--font-quicksand);
+    font-size: 22px;
+    font-weight: 700;
+    color: #074628;
+    line-height: 1;
+}
+
+.ratingSlash{
+    font-family: var(--font-quicksand);
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-primary);
+    opacity: 0.9;
+    margin-left: -6px;
+}
+
+.stars{
+    display: inline-flex;
+    gap: 2px;
+    font-size: 16px;
+    line-height: 1;
+    color: #F7D24C; /* your yellow vibe */
+}
+
+.pillBig{
+    font-family: var(--font-quicksand);
+    font-size: 22px !important;
+    font-weight: 800 !important;
+    color: #074628 !important;
+    line-height: 1;
+    margin: 0;
+    text-align: center !important;
+}
+
+.pillSub{
+    font-family: var(--font-quicksand);
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: var(--color-primary) !important;
+    opacity: 0.85;
+    margin: 0;
+    text-align: center !important;
+}
+
+@keyframes floatY{
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* -----------------------------------------
+   Colors / button
+----------------------------------------- */
+
+.yellow{
+    color: var(--color-secondary);
+}
+
+.shopButton{
+    margin-top:40px;
+}
+
+/* -----------------------------------------
+   Responsive
+----------------------------------------- */
+
+@media (max-width: 1400px){
+    .pillTop{
+    top: 40%;
+    right: 10%;
+    animation-duration: 6.2s;
+      box-shadow: 0px 10px 40px 5px rgba(0, 0, 0, 0.4);
+      width: 190px;
+}
+
+.pillBottom{
+    bottom: 18%;
+    left: 30%;
+    animation-duration: 5.2s;
+    animation-delay: 0.6s;
+          box-shadow: 0px 10px 40px 5px rgba(0, 0, 0, 0.4);
+}
+}
+
+@media (max-width: 1200px) {
+    .heroSection h1{
+        font-size: 48px;
+        line-height: 48px;
+    }
+
+    .heroSection p{
+        font-size: 16px;
+    }
+
+    .heroSectionLeft{
+        padding-left:30px;
+    }
+
+    .heroSection{
+        margin-left:30px;
+        margin-right:30px;
+    }
+
+    .pillBottom{
+    bottom: 18%;
+    left: 20%;
+    animation-duration: 5.2s;
+    animation-delay: 0.6s;
+          box-shadow: 0px 10px 40px 5px rgba(0, 0, 0, 0.4);
+}
+
+}
+
+@media (max-width: 900px) {
+    .heroSection{
+        margin-left:16px;
+        margin-right:16px;
+    }
+
+    .heroSectionLeft{
+        padding-left:16px;
+    }
+}
+
+@media (max-width: 860px) {
+    .heroSection{
+        margin-left:0px;
+        margin-right:0px;
+        border-radius: 0;
+        flex-direction: column;
+        height: 100vh;
+        justify-content: flex-end;
+    }
+
+    .heroSectionLeft{
+        padding-left:20px;
+        width: 70%;
+        height: 50%;
+        min-width: 600px;
+    }
+
+    .heroSection h1{
+        font-family: var(--font-jost);
+        font-size: 56px;
+        line-height: 56px;
+        font-weight: 600;
+        color:white;
+        margin-bottom: 10px;
+    }
+
+    .heroSectionRight{
+        height: 50%;
+        width: 100%;
+        margin-top: -120px;
+    }
+
+    .pillTop{
+    top: 40%;
+    right: 5%;
+    animation-duration: 6.2s;
+      box-shadow: 0px 10px 40px 5px rgba(0, 0, 0, 0.4);
+      width: 190px;
+}
+
+.pillBottom{
+    bottom: 18%;
+    left: 60%;
+    width: 190px;
+    animation-duration: 5.2s;
+    animation-delay: 0.6s;
+          box-shadow: 0px 10px 40px 5px rgba(0, 0, 0, 0.4);
+}
+
+.pillBig{
+    font-family: var(--font-quicksand);
+    font-size: 18px !important;
+    font-weight: 800 !important;
+    color: #074628 !important;
+    line-height: 1;
+    margin: 0;
+    text-align: center !important;
+}
+
+.floatingPill{
+    position: absolute;
+    z-index: 5;
+    background: rgba(255,255,255,0.98);
+    border-radius: 9999px;
+    padding: 12px 20px;
+    box-shadow: 0px 18px 40px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    white-space: nowrap;
+
+    /* smooth floating */
+    animation: floatY 5.5s ease-in-out infinite;
+    will-change: transform;
+}
+
+.ratingNumber{
+    font-family: var(--font-quicksand);
+    font-size: 18px;
+    font-weight: 700;
+    color: #074628;
+    line-height: 1;
+}
+
+
+}
+
+
+@media (max-width: 730px){
+        .pillTop{
+    top: 45%;
+    right: 5%;
+    animation-duration: 6.2s;
+      box-shadow: 0px 10px 40px 5px rgba(0, 0, 0, 0.4);
+      width: 190px;
+}
+
+.pillBottom{
+    bottom: 14%;
+    left: 40%;
+    width: 190px;
+    animation-duration: 5.2s;
+    animation-delay: 0.6s;
+          box-shadow: 0px 10px 40px 5px rgba(0, 0, 0, 0.4);
+}
+}
+
+
+
+@media (max-width: 630px){
+
+    .heroSectionLeft{
+        padding-left:16px;
+        padding-right:16px;
+        width: 100%;
+        height: 50%;
+        min-width: 100%;
+    }
+
+}
+
+@media (max-width: 540px){
+
+        .heroSectionLeft{
+        padding-left:16px;
+        padding-right:16px;
+        width: 100%;
+        height: 60%;
+        min-width: 100%;
+    }
+
+    .heroSection h1{
+        font-family: var(--font-jost);
+        font-size: 48px;
+        line-height: 48px;
+        font-weight: 600;
+        color:white;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 458px){
+
+    .heroSectionLeft div img{
+    height: 14px;
+}
+
+    .heroSection h1{
+        font-family: var(--font-jost);
+        font-size: 36px;
+        line-height: 36px;
+        font-weight: 600;
+        color:white;
+        margin-bottom: 10px;
+    }
+
+    
+    .heroSection p{
+        font-size: 14px;
+    }
+
+    .pillBottom{
+    left: 20%;
+}
+}
+
+
+@media (max-width: 334px){
+
+    .heroSectionLeft div img{
+    height: 14px;
+}
+
+    .heroSection h1{
+        font-family: var(--font-jost);
+        font-size: 36px;
+        line-height: 36px;
+        font-weight: 600;
+        color:white;
+        margin-bottom: 10px;
+    }
+
+    
+    .heroSection p{
+        font-size: 14px;
+    }
+
+    .pillBottom{
+    left: 20%;
+}
+
+.heroSectionRight img {
+    width: auto;
+    height: 90%;
+}
+
+}
+
+
+
+
+
+
+
