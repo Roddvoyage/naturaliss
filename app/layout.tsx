@@ -5,6 +5,7 @@ import Footer from "../src/layout/footer";
 import { Jost, Quicksand } from "next/font/google";
 import { CartProvider } from "../src/lib/cart/cart-context";
 import { Toaster } from "sonner";
+import { Suspense } from "react";
 
 import Analytics from "../src/components/Analytics";
 import RouteTracker from "../src/lib/analytics/route-tracker";
@@ -35,7 +36,11 @@ export default function RootLayout({
         <CartProvider>
           {/* GA4 */}
           <Analytics />
-          <RouteTracker />
+
+          {/* Wrap useSearchParams usage in Suspense (Next.js requirement) */}
+          <Suspense fallback={null}>
+            <RouteTracker />
+          </Suspense>
 
           <Header />
           {children}

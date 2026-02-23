@@ -1,8 +1,10 @@
 export default function NotFound() {
   return (
-    <main style={{ padding: 24 }}>
-      <h1>Page not found</h1>
-      <p>The page you’re looking for doesn’t exist.</p>
+    <main className="mx-auto max-w-3xl p-6">
+      <h1 className="text-2xl font-semibold">Page not found</h1>
+      <p className="mt-2 text-sm text-gray-600">git 
+        The page you&apos;re looking for doesn&apos;t exist.
+      </p>
     </main>
   );
 }
