@@ -34,10 +34,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${jost.variable} ${quicksand.variable} antialiased`}>
         <CartProvider>
-          {/* GA4 */}
           <Analytics />
-
-          {/* Wrap useSearchParams usage in Suspense (Next.js requirement) */}
           <Suspense fallback={null}>
             <RouteTracker />
           </Suspense>
